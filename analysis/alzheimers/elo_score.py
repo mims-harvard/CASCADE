@@ -34,7 +34,7 @@ from openai import OpenAI
 from tqdm import tqdm
 
 OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
-DEFAULT_MODEL = "anthropic/claude-3.5-haiku"  # fast + good reasoning; override with --model
+DEFAULT_MODEL = "openai/gpt-4o-mini"  # judge model used in the paper; override with --model
 
 AD_PROMPT_TEMPLATE = """You are an expert neuroscientist. Given the following research report on brain cell types and Alzheimer's disease (AD):
 
