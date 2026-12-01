@@ -40,7 +40,7 @@ DIR=$CASCADE_DATA_ROOT/SEATTLE/gene_explainer_validation
 python -m analysis.alzheimers.healthy_celltype_markers --h5ad-dir /path/to/adata \
     --output-dir $DIR/healthy_grouped_cell_type_markers --health-col disease --healthy-values 0   # DE
 python -m analysis.alzheimers.attention_baseline --transformer_checkpoint /path/to/ckpt.pt \
-    --output_path $DIR/attention_baseline_ranks.csv --healthy_only                               # attention
+    --output_path $DIR/attention_baseline.pkl --healthy_only    # attention (writes attention_baseline_ranks.csv)
 python -m analysis.alzheimers.create_combined_gt_viz --data-dir $DIR --cascade-ranks /path/to/median_gene_ranks.csv
 ```
 
@@ -66,7 +66,8 @@ The `.npz` files hold the patient module's attention weights per task, exported 
 ## Thyroid hormone (Fig. 6)
 
 A Python DE baseline followed by an R pipeline. Run `thyroid_hormone/scripts/` in numeric order;
-paths are set in `00_config.R`.
+paths are set in `00_config.R`. R packages: `tidyverse`, `data.table`, `janitor`, `here`, `readxl`,
+`pROC`, `Seurat`, `biomaRt`, `org.Mm.eg.db`.
 
 | Step | Scripts |
 |---|---|

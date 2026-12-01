@@ -33,8 +33,8 @@ from cascade.training import trainer
 
 # Root directories for tokenized datasets and checkpoints. Override via
 # environment variables to run outside the original HPC cluster layout.
-CASCADE_DATA_ROOT = Path(os.environ.get("CASCADE_DATA_ROOT", "/n/holylfs06/LABS/mzitnik_lab/Lab/vgiunchiglia/DATASET"))
-CASCADE_CKPT_ROOT = Path(os.environ.get("CASCADE_CKPT_ROOT", "/n/netscratch/mzitnik_lab/Lab/oqueen/CASCADE-checkpoints"))
+CASCADE_DATA_ROOT = Path(os.environ.get("CASCADE_DATA_ROOT", "/path/to/DATASET"))
+CASCADE_CKPT_ROOT = Path(os.environ.get("CASCADE_CKPT_ROOT", "/path/to/CASCADE-checkpoints"))
 
 
 def init_distributed():

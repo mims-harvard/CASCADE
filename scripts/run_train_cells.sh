@@ -27,16 +27,10 @@ python -m cascade.explainer.main_cell_level \
   --dataset M2 \
   --chunk-dir "${CASCADE_CKPT_ROOT}/M2/collator_humans" \
   --chunk-prefix embeddings_parallel_rank \
-  --save-model-dir "$OUTPUT_DIR" \
-  --eval-only \
-  --predict-full-data
+  --save-model-dir "$OUTPUT_DIR"
 
-# For a fresh training run instead of --eval-only:
-# python -m cascade.explainer.main_cell_level \
-#   --dataset M2 \
-#   --chunk-dir "${CASCADE_CKPT_ROOT}/M2/collator_humans" \
-#   --chunk-prefix embeddings_parallel_rank \
-#   --save-model-dir "$OUTPUT_DIR"
+# To re-evaluate saved classifiers on all labelled cells instead of training,
+# add: --eval-only --predict-full-data
 
 echo ""
 echo "Training completed!"

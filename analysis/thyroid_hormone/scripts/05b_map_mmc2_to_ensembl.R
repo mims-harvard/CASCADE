@@ -92,9 +92,7 @@ gt_mmc2_mapping_audit <- gt_mmc2_long_mapped %>%
 # SAVE
 #######################################
 
-# NOTE: mmc2_symbol_map is saved here (in addition to the mapped long-form
-# object below) because 21_save_borda_rankings_to_excel.R needs the raw
-# symbol->Ensembl lookup for annotating gene rankings with gene symbols.
+# Symbol -> Ensembl lookup, saved for annotating gene rankings with gene symbols.
 saveRDS(
   mmc2_symbol_map,
   file = here::here("results", "rds", "mmc2_symbol_map.rds")

@@ -11,6 +11,7 @@ scikit-learn==1.6.1
 scipy==1.13.0
 statsmodels==0.14.2
 pandas==2.2.3
+openpyxl
 numpy==1.26.0
 pyarrow==17.0.0
 datasets==3.0.0

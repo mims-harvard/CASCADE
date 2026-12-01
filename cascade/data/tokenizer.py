@@ -46,7 +46,7 @@ from tqdm import tqdm
 warnings.filterwarnings("ignore", message=".*The 'nopython' keyword.*")
 logger = logging.getLogger(__name__)
 
-CASCADE_DATA_ROOT = Path(os.environ.get("CASCADE_DATA_ROOT", "/n/holylfs06/LABS/mzitnik_lab/Lab/vgiunchiglia/DATASET"))
+CASCADE_DATA_ROOT = Path(os.environ.get("CASCADE_DATA_ROOT", "/path/to/DATASET"))
 
 os.environ.setdefault("HF_DATASETS_CACHE", str(CASCADE_DATA_ROOT / ".hf_cache"))
 disable_caching()
