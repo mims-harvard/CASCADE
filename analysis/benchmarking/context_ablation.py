@@ -115,7 +115,7 @@ def train_classify(model, train_loader, test_loader, device, n_epochs=400, is_do
                 yt.append(by.cpu().numpy())
 
         yt, yp, ypr = np.concatenate(yt), np.concatenate(yp), np.concatenate(ypr)
-        avg = 'binary' if is_binary else 'weighted'
+        avg = 'weighted'  # weighted F1 for every task, as reported in the paper
         f1 = f1_score(yt, yp, average=avg)
         prec = precision_score(yt, yp, average=avg, zero_division=0)
         rec = recall_score(yt, yp, average=avg, zero_division=0)
