@@ -154,7 +154,9 @@ def train_and_evaluate_classification(model, train_loader, test_loader, device, 
                 y_prob.append(probs.cpu().numpy())
         y_true, y_pred, y_prob = np.concatenate(y_true), np.concatenate(y_pred), np.concatenate(y_prob)
 
-        average = 'binary' if is_binary else 'weighted'
+        # Weighted F1 for every task, including two-class ones, as reported in the paper
+        # and used for all baselines.
+        average = 'weighted'
         f1 = f1_score(y_true, y_pred, average=average)
         precision = precision_score(y_true, y_pred, average=average, zero_division=0)
         recall = recall_score(y_true, y_pred, average=average, zero_division=0)
