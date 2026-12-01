@@ -9,7 +9,7 @@ class SinkhornDistance(nn.Module):
     outputs an approximation of the regularized OT cost for point clouds.
 
     Used for the disease-projected donor-alignment domain adaptation objective
-    (Methods 9.10, L_DA).
+    (Methods, L_DA).
 
     Args:
         eps (float): regularization coefficient

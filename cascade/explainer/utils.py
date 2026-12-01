@@ -302,7 +302,7 @@ def print_donor_info(donor_embeddings, donor_id_list, donor_labels, debug_mode=F
 
 
 # ============================================================================
-# HUNTINGTON'S DISEASE CAG-REPEAT CLASSIFICATION (Methods 9.1)
+# HUNTINGTON'S DISEASE CAG-REPEAT CLASSIFICATION (Methods)
 # ============================================================================
 
 def cag_to_class_4_class(cag_value):

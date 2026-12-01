@@ -1,6 +1,6 @@
 """
 Custom batch samplers implementing the contrastive batching constraint from
-Methods 9.10 / Supplementary Note 8: every anchor cell in a batch must have at
+Methods /: every anchor cell in a batch must have at
 least one positive and one negative comparison for its sampled context.
 """
 from collections import defaultdict
@@ -53,7 +53,7 @@ def labels_batch_sampler(data):
 
 
 def condition_samples(batch):
-    """Require at least one positive and one negative comparison per anchor (Supp. Note 8)."""
+    """Require at least one positive and one negative comparison per anchor."""
     batch = {k: np.array(v) for k, v in batch.items()}
     target = labels_batch_sampler(batch)
     num_pos = target.sum(dim=1)
@@ -106,7 +106,7 @@ class IdentityBatchSampler(TorchBatchSampler):
 
 class ContrastiveLearningSampler(TorchBatchSampler):
     """Draws candidate batches and yields only those satisfying `condition_fn`
-    (Methods 9.10 / Supp. Note 8: every anchor needs >=1 positive and >=1 negative)."""
+    (Methods: every anchor needs >=1 positive and >=1 negative)."""
 
     def __init__(self, data_source, condition_fn, batch_size, shuffle=True):
         self.data_source = data_source

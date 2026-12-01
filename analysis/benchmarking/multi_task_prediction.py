@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Broad donor-level and cell-level prediction benchmarking across SEATTLE, AUTISM,
-HLCA and LUCA (Methods 9.11): for every available clinical/demographic/pathology
+HLCA and LUCA (Methods): for every available clinical/demographic/pathology
 variable, predicts it from frozen, context-agnostic CASCADE embeddings using a
 PatientAggregator-based attention model (donor-level) or a linear probe
 (cell-level), with early stopping and optional Weights & Biases logging.

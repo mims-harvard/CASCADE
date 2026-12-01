@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Compute per-context non-zero median gene expression references (Methods 9.4): "For
+Compute per-context non-zero median gene expression references (Methods): "For
 each gene g and context k, we computed a reference expression value as the non-zero
 median expression of gene g across cells in the corresponding reference group,"
 where the reference group for context k is all cells *not* in that context category
@@ -8,15 +8,16 @@ where the reference group for context k is all cells *not* in that context categ
 the tokenizer (`cascade/data/tokenizer.py`) to compute each cell's context-specific
 fold-change ranking.
 
-Restricts to protein-coding + miRNA genes (Geneformer convention; requires
-`protein_coding_annotation.py` to have been run first) and computes one median dict
+Input: a QC-filtered, log1p-normalised AnnData whose `.var` has `ensembl_gene_id` and
+`gene_type` (e.g. from GENCODE), and whose `.obs` has the context columns below.
+Restricts to protein-coding + miRNA genes (Geneformer convention) and computes one median dict
 per context type: cell type, tissue, disease, and an overall ("ALL") pooled dict.
 Writes `median_genes_{context}_all_{dataset}.pkl` for each, matching the filenames
 `TranscriptomeTokenizer` expects.
 
 Usage:
     python -m preprocessing.context_median_reference --dataset-name LUCA \
-        --input-path $CASCADE_DATA_ROOT/processed/LUCA/adata_annotated_protein_coding.h5ad \
+        --input-path $CASCADE_DATA_ROOT/processed/LUCA/adata.h5ad \
         --output-dir $CASCADE_DATA_ROOT/processed/LUCA
 """
 import argparse
@@ -64,7 +65,7 @@ def run(dataset_name, input_path, output_dir, coding_mirna_only=True):
     adata = sc.read_h5ad(input_path)
     adata, coding_genes = restrict_to_coding_genes(adata, coding_mirna_only=coding_mirna_only)
 
-    # Data was log1p-normalised during QC (`qc_scanpy.py`); undo that here so medians
+    # Data was log1p-normalised during QC; undo that here so medians
     # are computed on the target_sum=10,000-normalised (not log-scaled) counts.
     adata.X = (np.expm1(adata.X) * 10_000).astype(np.float32)
 
@@ -86,7 +87,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--dataset-name", required=True)
     parser.add_argument("--input-path", type=Path, required=True,
-                         help="adata_annotated_protein_coding.h5ad from protein_coding_annotation.py")
+                         help="QC-filtered, log1p-normalised h5ad with ensembl_gene_id/gene_type in .var")
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--no-coding-mirna-filter", action="store_true",
                          help="Use all genes instead of restricting to protein-coding + miRNA")

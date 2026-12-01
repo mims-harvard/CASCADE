@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Forest plot of donor-specific cell-type importance vs. clinical variables
-(Figure 5d): Spearman r with 95% bootstrap CI, two panels (Benign / Pathogenic
+(Fig. 5d): Spearman r with 95% bootstrap CI, two panels (Benign / Pathogenic
 CAG), clinical variables as colours, cell types on the y-axis.
 
 Usage:

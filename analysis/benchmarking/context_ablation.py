@@ -3,7 +3,7 @@
 Context ablation: prediction analysis for LUCA embeddings extracted from three
 separately-pretrained single-context models (cell_type-only, tissue-only,
 disease-only), compared against the full multi-context model, to test how much
-each individual context contributes (Methods 9.4/9.7 context-aware tokenization).
+each individual context contributes (Methods, context ablation).
 """
 import argparse
 import gc

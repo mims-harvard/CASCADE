@@ -2,7 +2,7 @@
 """
 Donor-level attention-based prediction of Huntington's disease donor features
 (VS_Grade, CAG repeat lengths, motor/cognitive onset) from frozen, context-agnostic
-CASCADE embeddings, aggregated per donor via PatientAggregator (Methods 9.1, 9.8, 9.11).
+CASCADE embeddings, aggregated per donor via PatientAggregator (Methods).
 Reports per-feature regression metrics plus detailed cross-feature and per-donor
 correlation breakdowns for downstream figures.
 

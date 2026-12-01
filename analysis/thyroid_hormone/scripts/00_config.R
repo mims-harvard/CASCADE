@@ -3,8 +3,8 @@
 #
 # Purpose:
 #   Central configuration file for the CASCADE thyroid validation analysis
-#   (Figure 4; Methods "CASCADE-Explainer recovers thyroid hormone and receptor
-#   signalling gene programmes"; Supplementary Notes 22-23).
+#   (Fig. 6; Methods "CASCADE-Explainer recovers thyroid hormone and receptor
+#   signalling gene programmes").
 #   Defines project paths, input files, constants, and helper directory setup.
 #
 # Notes:

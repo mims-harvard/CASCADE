@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """
-Headline Section 2.4 comparison figure: CASCADE-Explainer vs. an
-attention-derived baseline vs. cell-type-specific DEG, scored by AUROC
-against two ground-truth marker sources (in-house/experimental and
-literature), for healthy-only SEATTLE cell types (Methods 2.4,
+Fig. 4f: CASCADE-Explainer vs. an attention-derived baseline vs.
+cell-type-specific DE, scored by AUROC against the literature marker reference
+(Kaufmann et al., 2022; GT_paper.xlsx), for healthy-only SEA-AD cell types (Methods,
 "CASCADE-Explainer recovers canonical cell-type gene programmes").
 
 DEG rankings are built on the fly from the healthy-only grouped cell-type
@@ -32,11 +31,10 @@ import pandas as pd
 from cascade.explainer.config import CASCADE_DATA_ROOT
 from analysis.alzheimers.gt_analysis import (
     CELL_TYPE_MAP, analyze_ground_truth_auroc, load_biomart_mapping, load_cell_type_mapping,
-    load_ground_truth_from_excel, load_ground_truth_markers, load_ranking_file,
+    load_ground_truth_from_excel, load_ranking_file,
 )
 
 GT_SOURCES = [
-    ('txt', 'ground_truth', 'Reference: in-house', '#4878CF'),
     ('paper', 'GT_paper', 'Reference: literature', '#6ACC65'),
 ]
 METHOD_COLORS = {'CASCADE': '#333333', 'Attention': '#CC6677', 'DEG': '#44AA99'}
@@ -135,7 +133,6 @@ def main(data_dir, cascade_ranks_path, output_dir):
     biomart_mapping = load_biomart_mapping(data_dir / 'biomart_cleaned.csv')
     cell_type_mapping = load_cell_type_mapping(data_dir / 'mapping-final-seattle.csv')
     paper_path = data_dir / 'GT_paper.xlsx'
-    gt_folder = data_dir / 'ground_truth'
 
     print("Computing per-direction shared gene universes...")
     attn_raw = load_ranking_file(data_dir / 'attention_baseline_ranks.csv')
@@ -152,7 +149,6 @@ def main(data_dir, cascade_ranks_path, output_dir):
     deg_up, _, _ = build_deg_ranking(deg_marker_dir, cascade_genes=cascade_gene_sets)
 
     # Universe: CASCADE bidirectional genes ∩ Attention genes ∩ DEG-up genes
-    # (same universe for both GT sources since both use upregulation markers)
     universes = {'up': {ct: cascade_gene_sets.get(ct, set()) & attn_genes.get(ct, set()) & _gene_sets(deg_up).get(ct, set())
                         for ct in CELL_TYPES_ORDER}}
     for direction, u in universes.items():
@@ -162,14 +158,14 @@ def main(data_dir, cascade_ranks_path, output_dir):
 
     print("\nRunning analysis...")
     results: dict[str, dict[str, dict[str, dict]]] = {}
-    src_universe = {'txt': 'up', 'paper': 'up'}
+    src_universe = {'paper': 'up'}
 
     for rank_path, method_label in rank_files:
         print(f"\n-- {method_label} --------------------")
         results[method_label] = {}
 
         for src_key, src_label, display_label, _ in GT_SOURCES:
-            gt_markers = load_ground_truth_markers(gt_folder) if src_key == 'txt' else load_ground_truth_from_excel(paper_path)
+            gt_markers = load_ground_truth_from_excel(paper_path)
             universe = universes[src_universe[src_key]]
 
             if method_label == 'DEG':
@@ -270,15 +266,15 @@ def _plot_grouped_bars(results, rank_files, output_dir):
 
     for ext in ('png', 'pdf', 'svg'):
         kwargs = {'dpi': 200} if ext != 'pdf' else {}
-        fig.savefig(output_dir / f'viz_option2_grouped.{ext}', bbox_inches='tight', pad_inches=0.2, **kwargs)
+        fig.savefig(output_dir / f'fig4f_marker_recovery_auroc.{ext}', bbox_inches='tight', pad_inches=0.2, **kwargs)
     plt.close(fig)
-    print(f"\nSaved: {output_dir / 'viz_option2_grouped.png'} (+ .pdf, .svg)")
+    print(f"\nSaved: {output_dir / 'fig4f_marker_recovery_auroc.png'} (+ .pdf, .svg)")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--data-dir", type=Path, default=CASCADE_DATA_ROOT / "SEATTLE" / "gene_explainer_validation",
-                        help="Directory with ground_truth/, GT_paper.xlsx, biomart_cleaned.csv, attention_baseline_ranks.csv, "
+                        help="Directory with GT_paper.xlsx, biomart_cleaned.csv, attention_baseline_ranks.csv, "
                              "mapping-final-seattle.csv, healthy_grouped_cell_type_markers/.")
     parser.add_argument("--cascade-ranks", type=Path, required=True,
                         help="CASCADE gene-explainer median-rank CSV (bidirectional, e.g. median_gene_ranks_corrected.csv).")

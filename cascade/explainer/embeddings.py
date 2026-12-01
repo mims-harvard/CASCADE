@@ -1,6 +1,6 @@
 """
 Loads or extracts frozen CASCADE cell embeddings for downstream donor-level and
-cell-level prediction tasks (Methods 9.11).
+cell-level prediction tasks (Methods).
 """
 import copy
 import pickle
@@ -40,7 +40,7 @@ class EmbeddingDataLoader:
         self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
     def get_donor_split(self):
-        """Look up the fixed donor-level train/test split for this dataset (Methods 9.11)."""
+        """Look up the fixed donor-level train/test split for this dataset (Methods)."""
         dataset_key = self.dataset_name.upper() if isinstance(self.dataset_name, str) else self.dataset_name
         donors_split = donor_splits.SPLITS_BY_DATASET.get(dataset_key)
         if donors_split is None:

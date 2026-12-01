@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Correlation between LLM-arena-derived and CASCADE-derived cell-type
-importance (Figure 3b-c; Methods 2.3), at granular (11-group dumbbell) and
+importance (Fig. 4b,c; Methods), at granular (11-group dumbbell) and
 coarse (7-group scatter) cell-type resolution.
 
 Reads the Elo CSVs produced by elo_score.py (results_{intermediate,major}_

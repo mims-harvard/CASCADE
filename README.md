@@ -4,7 +4,7 @@
   </a>
 </p>
 
-<h2 align="center">CASCADE: context-aware single-cell modelling links cellular programmes to patient-level disease phenotypes</h2>
+<h2 align="center">Single-cell models of biological context predict and explain patient phenotypes</h2>
 
 <p align="center">
   <a href="https://zitniklab.hms.harvard.edu/CASCADE-website/"><img src="https://img.shields.io/badge/Project%20Page-zitniklab.hms.harvard.edu%2FCASCADE--website-14b8a6" alt="Project Page"></a>
@@ -27,14 +27,11 @@ prediction, via in-silico knockdown and KL-divergence scoring).
   <img src="assets/figure1_overview.png" alt="CASCADE model overview: context-aware tokenization, cell encoder, context-specific projectors, patient representation module, and the explainability module" width="900">
 </p>
 
-CASCADE was evaluated across four large-scale disease cohorts (HLCA, LuCA, SEATTLE-Alzheimer,
-Autism; 51 supervised tasks against 8 baselines), and in three case studies: Alzheimer's disease
-cell-type and gene-programme recovery, a Huntington's disease patient-stratification study, and
-recovery of thyroid hormone / THRα receptor-signalling gene programmes.
-
-<p align="center">
-  <img src="assets/figure2_datasets_stratification.png" alt="Disease-specific context-aware single-cell modelling across six cohorts, and patient-specific molecular-to-clinical phenotype modelling with patient stratification" width="900">
-</p>
+CASCADE was evaluated across four large-scale disease cohorts (HLCA, LuCA, SEA-AD-Alzheimer,
+Autism; 6.4 million cells from 922 donors, 51 tasks against 8 baselines), and in three case studies:
+Alzheimer's disease cell-type and gene-programme prioritisation, Huntington's disease phenotype
+prediction and patient stratification, and separation of thyroid hormone response from
+receptor-proximal gene programmes in mouse cortex.
 
 ## Repository structure
 
@@ -45,20 +42,17 @@ CASCADE/
 │   │                           #   PatientAggregator / AttentionClassifier / AttentionRegressor
 │   ├── explainer/              # CASCADE-Explainer: cell + gene explainer, embedding extraction,
 │   │                           #   donor/cell-level downstream prediction heads
-│   ├── data/                   # context-aware tokenizer (Methods 9.4), contrastive sampler,
+│   ├── data/                   # context-aware tokenizer, contrastive sampler,
 │   │                           #   collator, donor splits
 │   └── training/                # DDP training loop, Sinkhorn domain adaptation
-├── preprocessing/            # raw -> model-ready preprocessing: QC/normalisation, gene
-│                              #   annotation, clustering, batch-effect correction, clinical/
-│                              #   donor-level metadata cleaning, donor-level stratified splitting,
-│                              #   the per-context median expression reference, and the scripts
-│                              #   that build the tokenizer's dictionaries
-├── analysis/
-│   ├── benchmarking/           # 4-dataset, 51-task benchmark vs. baselines; sensitivity analyses
-│   ├── alzheimers/              # CASCADE-Explainer cell-type / gene-programme recovery (SEATTLE)
-│   ├── huntingtons/             # patient stratification, CAG repeat burden, neuropathology
-│   ├── thyroid_hormone/         # hormone-response / receptor-signalling perturbation (R pipeline)
-│   └── README.md                # maps every script to a paper figure and documents run order
+├── preprocessing/            # per-context median expression reference and
+│                              #   context-aware tokenisation
+├── analysis/                  # key analyses from the paper
+│   ├── benchmarking/           # multi-task benchmark (Fig. 2) and context ablation (Fig. 3)
+│   ├── alzheimers/              # cell-type prioritisation and marker-gene recovery (Fig. 4)
+│   ├── huntingtons/             # phenotype prediction and patient stratification (Fig. 5)
+│   ├── thyroid_hormone/         # thyroid hormone gene-level explanations (Fig. 6; R pipeline)
+│   └── README.md                # maps each script to a paper figure, with run commands
 └── scripts/                   # SLURM/job launchers (.sh) for the entrypoints above
 ```
 
@@ -105,13 +99,14 @@ dataset it was pretrained on. The table below links both.
 Three steps, in order — each dataset needs to go through all three before a model can be
 trained on it.
 
-1. **Process the raw data**: QC/normalisation, gene annotation, clustering,
-   clinical/donor-level metadata. Run the full per-dataset pipeline documented in
-   [`analysis/README.md` → Preprocessing](analysis/README.md#preprocessing-methods-92-94)
-   (steps 1-6 there).
-2. **Tokenise**: build the per-context median expression reference, then the
-   tokenizer/metadata dictionaries and the tokenized dataset itself — steps 8-9 of the same
-   preprocessing table (`context_median_reference.py`, `build_tokenizer_metadata.py`).
+1. **Process the raw data**: standard QC and log-normalisation (e.g. with Scanpy), with
+   Ensembl IDs and gene types in `.var` and the context labels (cell type, tissue, disease,
+   treatment) in `.obs`. The donor-level train/test splits used in the paper are fixed in
+   [`cascade/data/splits.py`](cascade/data/splits.py).
+2. **Tokenise**: build the per-context median expression reference
+   ([`context_median_reference.py`](preprocessing/context_median_reference.py)), then the
+   tokenizer/metadata dictionaries and the tokenized dataset itself
+   ([`build_tokenizer_metadata.py`](preprocessing/build_tokenizer_metadata.py)).
 3. **Pretrain**: with the context-specific contrastive objective, via
    [`cascade/training/train_ddp.py`](cascade/training/train_ddp.py), which wraps the shared
    training loop in [`cascade/training/trainer.py`](cascade/training/trainer.py). It's a DDP
@@ -196,9 +191,9 @@ For the exact analyses and figures reported in the paper, see
 
 ```bibtex
 @article{giunchiglia2026cascade,
-  title   = {CASCADE: context-aware single-cell modelling links cellular programmes to patient-level disease phenotypes},
+  title   = {Single-cell models of biological context predict and explain patient phenotypes},
   author  = {Giunchiglia, Valentina and Queen, Owen and Lin, Xiang and Matuszek, Zaneta
-             and Hochbaum, Daniel and Venkat, Aarthi and Li, Michelle and Abbadessa, Gianmarco
+             and Hochbaum, Daniel and Li, Michelle and Venkat, Aarthi and Abbadessa, Gianmarco
              and Rickord, Walker and Nicholas, Richard and Arlotta, Paola and Zitnik, Marinka},
   journal = {bioRxiv},
   year    = {2026},

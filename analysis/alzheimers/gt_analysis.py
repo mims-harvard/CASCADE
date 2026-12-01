@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Ground-truth validation of CASCADE-Explainer gene rankings against canonical
-cell-type marker sets (Methods 2.4, "CASCADE-Explainer recovers canonical
+cell-type marker sets (Methods, "CASCADE-Explainer recovers canonical
 cell-type gene programmes"; healthy-only SEATTLE cell-type explainer
 validation).
 
@@ -22,7 +22,7 @@ optional up-/down-regulated-only variants.
 Usage:
     python -m analysis.alzheimers.gt_analysis \
         --data-dir $CASCADE_DATA_ROOT/SEATTLE/gene_explainer_validation \
-        --ground-truth-sources txt paper
+        --ground-truth-sources paper
 """
 from __future__ import annotations
 
@@ -545,7 +545,7 @@ def main() -> None:
                         help="'lower' treats smaller median_rank as better; 'extreme' treats distance from 50 as better.")
     parser.add_argument("--bootstrap-iters", type=int, default=100)
     parser.add_argument("--random-seed", type=int, default=42)
-    parser.add_argument("--ground-truth-sources", choices=["txt", "paper", "down", "updown"], nargs="+", default=["txt"])
+    parser.add_argument("--ground-truth-sources", choices=["txt", "paper", "down", "updown"], nargs="+", default=["paper"])
     parser.add_argument("--paper-path", type=Path, default=None)
     parser.add_argument("--paper-sheet", default="cell type marker signatures")
     parser.add_argument("--rank-files", type=Path, nargs="+", default=None,

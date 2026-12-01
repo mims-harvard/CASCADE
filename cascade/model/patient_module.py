@@ -1,8 +1,8 @@
 """
 Patient representation module: a learnable [PAT] token attends over a donor's
 cell embeddings via multi-head cross-attention to produce a fixed-size,
-donor-count-invariant patient representation (Methods 9.8). Also used as the
-attention-based cell explainer (Methods 9.9): per-layer attention weights from
+donor-count-invariant patient representation (Methods). Also used as the
+attention-based cell explainer (Methods): per-layer attention weights from
 [PAT] to each cell give a per-cell importance score.
 """
 import torch
@@ -48,7 +48,7 @@ class CrossAttentionBlock(nn.Module):
 
 class PatientAggregator(nn.Module):
     """Aggregates a donor's cell embeddings into one patient representation via
-    a learnable [PAT] token and stacked cross-attention layers (Methods 9.8)."""
+    a learnable [PAT] token and stacked cross-attention layers (Methods)."""
 
     def __init__(self, embed_dim, num_heads=ATTENTION_HEADS, num_layers=ATTENTION_LAYERS, dropout=ATTENTION_DROPOUT):
         super().__init__()

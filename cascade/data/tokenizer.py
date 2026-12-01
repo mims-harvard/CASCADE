@@ -1,5 +1,5 @@
 """
-Context-aware transcriptome tokenizer (Methods 9.4): converts each cell's gene
+Context-aware transcriptome tokenizer (Methods): converts each cell's gene
 expression profile into ranked up-/down-regulated gene token sequences relative to a
 context-specific reference (the non-zero median expression computed by
 `preprocessing/context_median_reference.py`), rather than tokenizing raw expression.
@@ -100,7 +100,7 @@ def clean_dataset_dict(d):
 
 class TranscriptomeTokenizer:
     """Tokenizes .h5ad (or .loom) files into rank-value-encoded HuggingFace Datasets,
-    one context-specific augmentation at a time (Methods 9.4)."""
+    one context-specific augmentation at a time (Methods)."""
 
     def __init__(
         self,
@@ -247,7 +247,7 @@ class TranscriptomeTokenizer:
             for i in tqdm(range(0, len(filter_pass_loc), self.chunk_size)):
                 idx = filter_pass_loc[i: i + self.chunk_size]
 
-                # Data is stored log1p-normalized (Methods 9.2); undo that here since
+                # Data is stored log1p-normalized (Methods); undo that here since
                 # the fold-change reference median was computed on linear-scale counts.
                 X_view = np.expm1(adata[idx, coding_loc].X).astype(np.float32)
                 X_norm = sp.csr_matrix(X_view * target_sum / norm_factor_vector)
@@ -363,7 +363,7 @@ class TranscriptomeTokenizer:
 
 def append_special_tokens(dataset: Dataset, vocab) -> Dataset:
     """Prepend the `<ctx>`, `<ref>`, and `<cls>` special tokens to every tokenized
-    input sequence (Methods 9.4/9.5)."""
+    input sequence (Methods)."""
     return dataset.map(
         lambda example: {
             "input_ids": [vocab["<ctx>"], vocab["<ref>"], vocab["<cls>"]] + example["input_ids"],

@@ -1,5 +1,5 @@
 """
-Perturbation-based gene explainer - parallel multi-GPU version (Methods 9.9,
+Perturbation-based gene explainer - parallel multi-GPU version (Methods,
 second half). Runs inference over cell-level MLP models trained by
 main_cell_level.py to extract gene-level importance scores, sharded across
 ranks via the distributed contrastive sampler.
@@ -54,7 +54,7 @@ DATASET_CONFIGS = {
 
 CLASSIFICATION_TASKS = ['disease', 'cell_type']
 REGRESSION_TASKS = ['S.Score', 'G2M.Score', 'pseudotime', 'pseudotime_ranks']
-# M2-only task: treatment = (Cre is None) or (Cre==0 & THR==1); see Methods 9.1
+# M2-only task: treatment = (Cre is None) or (Cre==0 & THR==1); see Methods
 M2_CLASSIFICATION_TASKS = ['treatment']
 
 DEBUG_MODE = False
@@ -226,7 +226,7 @@ def main():
                 elif isinstance(val, list) and len(val) == n_total:
                     output_data_dict[key] = [val[i] for i in range(n_total) if healthy_mask[i]]
 
-    # M2 (Methods 9.1): task-specific cell subsets, no global Cre filter.
+    # M2 (Methods): task-specific cell subsets, no global Cre filter.
     #   treatment: (Cre is None) OR (Cre == 0 AND THR == 1)
     #   THR:       treatment == 1 AND Cre > 0
     m2_task_indices = {}

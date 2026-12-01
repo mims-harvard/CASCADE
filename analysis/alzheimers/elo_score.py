@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-LLM-arena literature-evidence cell-type ranking (Figure 3b-c; Methods 2.3,
+LLM-arena literature-evidence cell-type ranking (Fig. 4b,c; Methods,
 "CASCADE-Explainer prioritises Alzheimer's disease-relevant cell types").
 
 Runs pairwise LLM-judge comparisons between cell types (an expert-neuroscientist

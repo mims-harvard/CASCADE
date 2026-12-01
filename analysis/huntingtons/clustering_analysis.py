@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Primary donor clustering from CASCADE-Explainer cell-type attention profiles
-(Figure 5f; Methods 2.7). For each CAG-repeat-length model (benign CAG_1,
+(Fig. 5f; Methods). For each CAG-repeat-length model (benign CAG_1,
 pathogenic CAG_2), selects the best k (by silhouette score, k in 2..8) for
 KMeans clustering on donor x cell-type attention-importance profiles, then
 produces:

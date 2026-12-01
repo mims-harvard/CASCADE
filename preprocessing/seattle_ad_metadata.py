@@ -1,6 +1,6 @@
 """
 Seattle-AD (ACT) donor/clinical metadata preprocessing helpers: age binning,
-cause-of-death normalisation, and ATC medication-code grouping (Methods 9.3).
+cause-of-death normalisation, and ATC medication-code grouping (Methods).
 """
 import numpy as np
 import pandas as pd
