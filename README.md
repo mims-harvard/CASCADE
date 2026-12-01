@@ -23,7 +23,7 @@ weights) and **genes** (*in silico* perturbation of gene ranks).
   <img src="assets/figure1_overview.png" alt="CASCADE model overview: context-aware tokenization, cell encoder, context-specific projectors, patient representation module, and the explainability module" width="900">
 </p>
 
-CASCADE was benchmarked on four cohorts (HLCA, LuCA, SEA-AD-Alzheimer, autism; 6.4 million cells
+CASCADE was benchmarked on four cohorts (HLCA, LuCA, SEA-AD-Alzheimer, Velmeshev-ASD; 6.4 million cells
 from 922 donors, 51 tasks, 8 baselines) and applied to three case studies: Alzheimer's disease,
 Huntington's disease and thyroid hormone signalling in mouse cortex.
 
@@ -65,11 +65,14 @@ Data and checkpoints are not stored in the repository; set `CASCADE_DATA_ROOT` a
 
 | Cohort | Model | Raw data |
 |---|---|---|
-| Seattle-AD (Alzheimer's) | [mims-harvard/CASCADE-Alzheimer](https://huggingface.co/mims-harvard/CASCADE-Alzheimer) | [CZ CELLxGENE collection](https://cellxgene.cziscience.com/collections/1ca90a2d-2943-483d-b678-b809bf464c30) |
-| Autism | [mims-harvard/CASCADE-AUTISM](https://huggingface.co/mims-harvard/CASCADE-AUTISM) | [UCSC Cell Browser](https://cells.ucsc.edu/?ds=autism) |
-| Mouse-thyroid | [mims-harvard/CASCADE-THYROID](https://huggingface.co/mims-harvard/CASCADE-THYROID) | [CZ CELLxGENE collection](https://cellxgene.cziscience.com/collections/c450e15d-321a-42d6-986b-11409d04896d) |
-| LuCA (lung cancer atlas) | [mims-harvard/CASCADE-LUCA](https://huggingface.co/mims-harvard/CASCADE-LUCA) | [CZ CELLxGENE collection](https://cellxgene.cziscience.com/collections/6f6d381a-7701-4781-935c-db10d30de293) |
+| SEA-AD-Alzheimer | [mims-harvard/CASCADE-Alzheimer](https://huggingface.co/mims-harvard/CASCADE-Alzheimer) | [CZ CELLxGENE collection](https://cellxgene.cziscience.com/collections/1ca90a2d-2943-483d-b678-b809bf464c30) |
+| Velmeshev-ASD (autism) | [mims-harvard/CASCADE-AUTISM](https://huggingface.co/mims-harvard/CASCADE-AUTISM) | [UCSC Cell Browser](https://cells.ucsc.edu/?ds=autism) |
+| Thyroid hormone (mouse cortex) | [mims-harvard/CASCADE-THYROID](https://huggingface.co/mims-harvard/CASCADE-THYROID) | [CZ CELLxGENE collection](https://cellxgene.cziscience.com/collections/c450e15d-321a-42d6-986b-11409d04896d) |
+| LuCA (Lung Cancer Atlas) | [mims-harvard/CASCADE-LUCA](https://huggingface.co/mims-harvard/CASCADE-LUCA) | [CZ CELLxGENE collection](https://cellxgene.cziscience.com/collections/6f6d381a-7701-4781-935c-db10d30de293) |
 | HLCA (Human Lung Cell Atlas) | [mims-harvard/CASCADE-HLCA](https://huggingface.co/mims-harvard/CASCADE-HLCA) | [CZ CELLxGENE collection](https://cellxgene.cziscience.com/collections/edb893ee-4066-4128-9aec-5eb2b03f8287) |
+
+In the code, `--dataset` uses short keys: `SEATTLE` (SEA-AD-Alzheimer), `AUTISM` (Velmeshev-ASD),
+`LUCA`, `HLCA`, `HH` (Huntington's disease) and `M2` (thyroid hormone).
 
 ## Pretraining
 

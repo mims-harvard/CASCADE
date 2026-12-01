@@ -6,7 +6,7 @@ embeddings (see the [main README](../README.md)). Run from the repository root w
 
 | Figure | Code |
 |---|---|
-| **2** Benchmark across HLCA, LuCA, SEA-AD and autism | [`benchmarking/`](benchmarking/) |
+| **2** Benchmark across HLCA, LuCA, SEA-AD-Alzheimer and Velmeshev-ASD | [`benchmarking/`](benchmarking/) |
 | **3** Context ablation | [`benchmarking/`](benchmarking/) |
 | **4** Alzheimer's disease | [`alzheimers/`](alzheimers/) |
 | **5** Huntington's disease | [`huntingtons/`](huntingtons/) |
@@ -33,7 +33,7 @@ python -m analysis.alzheimers.elo_loci_style_plots --elo-dir results/ --output-d
 ```
 
 **Marker-gene recovery (4f).** CASCADE-Explainer vs. DE and attention baselines, against the
-Kaufmann et al. (2022) marker reference, in healthy donors:
+Kaufmann et al. (2022) marker reference, in healthy SEA-AD-Alzheimer donors:
 
 ```bash
 DIR=$CASCADE_DATA_ROOT/SEATTLE/gene_explainer_validation
