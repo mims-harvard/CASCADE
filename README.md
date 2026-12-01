@@ -13,63 +13,44 @@
   <a href="https://huggingface.co/mims-harvard"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20HuggingFace-mims--harvard-FFD21E" alt="HuggingFace"></a>
 </p>
 
-CASCADE is a context-aware, multiscale single-cell foundation model. During pre-training it
-conditions each cell's representation on the biological context in which it was observed —
-disease state, tissue, cell type, and treatment condition — by tokenizing cells as
-context-dependent up-/down-regulated gene sequences rather than raw expression. A
-patient-representation module aggregates cell embeddings per donor via cross-attention, linking
-single-cell molecular states to tissue-, disease-, and patient-level phenotypes. CASCADE-Explainer
-provides two complementary explanations: an attention-based **cell explainer** (which cells drive a
-patient-level prediction) and a perturbation-based **gene explainer** (which genes drive a
-prediction, via in-silico knockdown and KL-divergence scoring).
+CASCADE is a context-aware single-cell foundation model. It represents each cell by its most up-
+and down-regulated genes relative to reference cells from each biological context (cell type,
+tissue, disease state, treatment), and aggregates a donor's cells through cross-attention to
+predict patient phenotypes. CASCADE-Explainer attributes each prediction to **cells** (attention
+weights) and **genes** (*in silico* perturbation of gene ranks).
 
 <p align="center">
   <img src="assets/figure1_overview.png" alt="CASCADE model overview: context-aware tokenization, cell encoder, context-specific projectors, patient representation module, and the explainability module" width="900">
 </p>
 
-CASCADE was evaluated across four large-scale disease cohorts (HLCA, LuCA, SEA-AD-Alzheimer,
-Autism; 6.4 million cells from 922 donors, 51 tasks against 8 baselines), and in three case studies:
-Alzheimer's disease cell-type and gene-programme prioritisation, Huntington's disease phenotype
-prediction and patient stratification, and separation of thyroid hormone response from
-receptor-proximal gene programmes in mouse cortex.
+CASCADE was benchmarked on four cohorts (HLCA, LuCA, SEA-AD-Alzheimer, autism; 6.4 million cells
+from 922 donors, 51 tasks, 8 baselines) and applied to three case studies: Alzheimer's disease,
+Huntington's disease and thyroid hormone signalling in mouse cortex.
 
 ## Repository structure
 
 ```
 CASCADE/
-├── cascade/                 # core model package
-│   ├── model/                 # architecture: TransformerGenerator, GeneEncoder,
-│   │                           #   PatientAggregator / AttentionClassifier / AttentionRegressor
-│   ├── explainer/              # CASCADE-Explainer: cell + gene explainer, embedding extraction,
-│   │                           #   donor/cell-level downstream prediction heads
-│   ├── data/                   # context-aware tokenizer, contrastive sampler,
-│   │                           #   collator, donor splits
-│   └── training/                # DDP training loop, Sinkhorn domain adaptation
-├── preprocessing/            # per-context median expression reference and
-│                              #   context-aware tokenisation
-├── analysis/                  # key analyses from the paper
-│   ├── benchmarking/           # multi-task benchmark (Fig. 2) and context ablation (Fig. 3)
-│   ├── alzheimers/              # cell-type prioritisation and marker-gene recovery (Fig. 4)
-│   ├── huntingtons/             # phenotype prediction and patient stratification (Fig. 5)
-│   ├── thyroid_hormone/         # thyroid hormone gene-level explanations (Fig. 6; R pipeline)
-│   └── README.md                # maps each script to a paper figure, with run commands
-└── scripts/                   # SLURM/job launchers (.sh) for the entrypoints above
+├── cascade/                # core model package
+│   ├── model/                # transformer encoder and patient representation module
+│   ├── explainer/            # CASCADE-Explainer, embedding extraction, prediction heads
+│   ├── data/                 # context-aware tokenizer, contrastive sampler, donor splits
+│   └── training/             # distributed pre-training
+├── preprocessing/          # per-context median reference and tokenisation
+├── analysis/               # key analyses from the paper (see analysis/README.md)
+└── scripts/                # example SLURM launchers
 ```
-
-`cascade/` is the reusable package; everything under `analysis/` is a standalone script (or,
-for `thyroid_hormone/`, an R pipeline) that consumes frozen CASCADE embeddings or checkpoints
-and is meant to be run, not imported.
 
 ## Installation
 
-The analysis was run using Python 3.9. To reproduce the environment used in this study, follow these instructions:
+Tested with Python 3.9.
 
-conda:
 ```bash
 conda env create -f environment.yml && conda activate cascade
 ```
 
-pip:
+or with pip:
+
 ```bash
 pip install torch==2.3.0+cu118 torchvision==0.18.0+cu118 torchaudio==2.3.0+cu118 \
     --extra-index-url https://download.pytorch.org/whl/cu118
@@ -78,13 +59,9 @@ pip install -r requirements.txt
 
 ## Data & pretrained models
 
-Raw data and trained checkpoints are not included in this repository. Paths are resolved via
-the `CASCADE_DATA_ROOT` and `CASCADE_CKPT_ROOT` environment variables (see `scripts/*.sh` for
-examples) rather than being hardcoded, so the repo is portable across environments.
-
-Pretrained CASCADE checkpoints, one per pretraining cohort, are hosted on HuggingFace under
-[mims-harvard](https://huggingface.co/mims-harvard); each model page also documents the exact
-dataset it was pretrained on. The table below links both.
+Data and checkpoints are not stored in the repository; set `CASCADE_DATA_ROOT` and
+`CASCADE_CKPT_ROOT` to point at them. Pretrained models, one per cohort, are on
+[HuggingFace](https://huggingface.co/mims-harvard):
 
 | Cohort | Model | Raw data |
 |---|---|---|
@@ -96,96 +73,44 @@ dataset it was pretrained on. The table below links both.
 
 ## Pretraining
 
-Three steps, in order — each dataset needs to go through all three before a model can be
-trained on it.
-
-1. **Process the raw data**: standard QC and log-normalisation (e.g. with Scanpy), with
-   Ensembl IDs and gene types in `.var` and the context labels (cell type, tissue, disease,
-   treatment) in `.obs`. The donor-level train/test splits used in the paper are fixed in
+1. **Preprocess**: standard QC and log-normalisation (e.g. Scanpy), with Ensembl IDs and gene
+   types in `.var` and context labels in `.obs`. The paper's donor splits are in
    [`cascade/data/splits.py`](cascade/data/splits.py).
-2. **Tokenise**: build the per-context median expression reference
-   ([`context_median_reference.py`](preprocessing/context_median_reference.py)), then the
-   tokenizer/metadata dictionaries and the tokenized dataset itself
+2. **Tokenise**: compute the per-context median reference
+   ([`context_median_reference.py`](preprocessing/context_median_reference.py)), then tokenise
    ([`build_tokenizer_metadata.py`](preprocessing/build_tokenizer_metadata.py)).
-3. **Pretrain**: with the context-specific contrastive objective, via
-   [`cascade/training/train_ddp.py`](cascade/training/train_ddp.py), which wraps the shared
-   training loop in [`cascade/training/trainer.py`](cascade/training/trainer.py). It's a DDP
-   entrypoint, so it's always launched with `torchrun` — `--nproc_per_node=1` on a single GPU,
-   or scaled up across nodes as in the SLURM example below. `--list_data` points at the
-   tokenized dataset directory produced in step 2; `--dataset` must be a key in
-   `cascade.data.splits.SPLITS_BY_DATASET`.
-
-   Training reads its data through an intermediate "collator chunks" cache
-   (`--collator_root`, pickle files built by
-   [`cascade/data/collator.py`](cascade/data/collator.py)) rather than the tokenized
-   Arrow shards directly, so every dataset needs a **one-time** run with
-   `--no-chunks_collator` to build that cache from `--list_data` before the fast,
-   repeatable path (`--chunks_collator`, the default) can be used for the actual
-   training runs:
+3. **Pretrain** with [`cascade/training/train_ddp.py`](cascade/training/train_ddp.py). The first
+   run (`--no-chunks_collator`) caches the tokenised data; drop the flag on later runs.
 
    ```bash
-   CASCADE_DATA_ROOT=/path/to/DATASET CASCADE_CKPT_ROOT=/path/to/checkpoints \
    torchrun --nproc_per_node=1 -m cascade.training.train_ddp \
        --list_data "$CASCADE_DATA_ROOT/HLCA/DISEASE/DISEASE-ID.dataset" \
        --dataset HLCA --no-chunks_collator --batch 32 --nlayers 12 --cell_emb_style avg-pool \
        --context_specific_projections --donors --DA --nepochs 50
    ```
 
-   Every run after that (same `--dataset`/`--collator_root`) can drop
-   `--no-chunks_collator` and start straight from the cached chunks:
-
-   ```bash
-   CASCADE_DATA_ROOT=/path/to/DATASET CASCADE_CKPT_ROOT=/path/to/checkpoints \
-   torchrun --nproc_per_node=1 -m cascade.training.train_ddp \
-       --dataset HLCA --batch 32 --nlayers 12 --cell_emb_style avg-pool \
-       --context_specific_projections --donors --DA --nepochs 50
-   ```
-
-   For multi-node training, see [`scripts/hlca_multinode.sh`](scripts/hlca_multinode.sh) for a
-   full SLURM launcher (checkpoint frequency, W&B logging, NCCL/rendezvous setup included) — it
-   uses the default (already-cached) path, so run the one-time step above first.
+   For multi-node training see [`scripts/hlca_multinode.sh`](scripts/hlca_multinode.sh).
 
 ## Inference
 
-Three steps, in order:
-
-1. **Download a pretrained checkpoint** from HuggingFace (see [Data & pretrained models](#data--pretrained-models)
-   for the full list):
+1. **Download a pretrained model.** The model page shows how to load it, together with the
+   tokenizer and median files needed to tokenise new data.
    ```bash
    huggingface-cli download mims-harvard/CASCADE-HLCA --local-dir ./CASCADE-HLCA
    ```
-   This gives you `model.safetensors` + `config.json` (weights and architecture) plus the
-   `tokenizer_dictionary_*.pkl`/`metadata_dictionary_*.pkl`/`median_genes_*.pkl` companion
-   files needed to tokenize new data for that model — each HF model page's "Usage
-   Instructions" section shows how to load them directly into `TransformerGenerator`
-   (`cascade/model/cascade_model.py`).
-2. **Extract embeddings**: downstream analyses use *frozen* CASCADE embeddings rather than
-   running the model live. The paper's own large-scale extraction used
-   [`cascade/explainer/get_embeddings_parallel.py`](cascade/explainer/get_embeddings_parallel.py),
-   a `torchrun` entrypoint that reads a *raw* training checkpoint (`.pt`, with
-   `model_state_dict`/`args`) — i.e. one produced by your own `train_ddp.py` run above, not the
-   slim safetensors artifact downloaded from HuggingFace:
+2. **Extract cell embeddings** from a training checkpoint (`.pt`); see
+   [`scripts/get_emb_parallel.sh`](scripts/get_emb_parallel.sh) for a multi-node version.
    ```bash
    torchrun --nproc_per_node=1 -m cascade.explainer.get_embeddings_parallel \
-       --dataset HLCA --checkpoint /path/to/raw_ckpt.pt --output-path /path/to/embeddings.pkl
+       --dataset HLCA --checkpoint /path/to/ckpt.pt --output-path /path/to/embeddings.pkl
    ```
-   This writes chunked embedding pickles (`*_rank_*_chunk_*.pkl`). See
-   [`scripts/get_emb_parallel.sh`](scripts/get_emb_parallel.sh) for the multi-node SLURM
-   version. (For a quick single-process check against a HuggingFace-downloaded checkpoint
-   instead, load it as shown on that model's page and run your tokenized cells through it
-   directly — see `cascade/explainer/embeddings.py` for how the pooled cell embedding is
-   derived from the model's output.)
-3. **Run a downstream prediction** — e.g. the donor-/cell-level cell-type and clinical
-   multi-task sweep (Fig. 2):
+3. **Predict phenotypes** from the frozen embeddings, e.g. the Fig. 2 benchmark:
    ```bash
    python -m analysis.benchmarking.multi_task_prediction --dataset HLCA
    ```
-   `multi_task_prediction.py` looks up each dataset's embeddings under a fixed
-   `CASCADE_CKPT_ROOT`-relative path (`DATASET_CONFIGS` near the top of the script) — point
-   step 2's `--output-path` there, or edit `DATASET_CONFIGS` to match wherever you saved it.
+   Embedding paths per dataset are set in `DATASET_CONFIGS` at the top of the script.
 
-For the exact analyses and figures reported in the paper, see
-[`analysis/README.md`](analysis/README.md).
+To reproduce the paper's figures, see [`analysis/README.md`](analysis/README.md).
 
 ## Citation
 
@@ -204,7 +129,6 @@ For the exact analyses and figures reported in the paper, see
 
 ## Contact
 
-For any questions or feedback, please open an issue in the
-[GitHub repository](https://github.com/mims-harvard/CASCADE) or contact
+Please open an [issue](https://github.com/mims-harvard/CASCADE/issues) or contact
 [Valentina Giunchiglia](mailto:v.giunchiglia20@imperial.ac.uk) and
 [Marinka Zitnik](mailto:marinka@hms.harvard.edu).
