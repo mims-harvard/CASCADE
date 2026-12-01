@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Donor-level variability in cell-type attention importance for benign and
-pathogenic CAG prediction (Figure 5e): per-donor heatmaps (cell type x
+pathogenic CAG prediction (Fig. 5e): per-donor heatmaps (cell type x
 donor, donors sorted by CAG length), with cluster-membership and CAG-length
 annotation strips, showing that different cell types drive predictions in
 different donors.

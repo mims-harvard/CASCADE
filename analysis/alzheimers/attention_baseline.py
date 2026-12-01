@@ -9,11 +9,15 @@ perturbation-based gene explainer.
 
 Usage:
     python -m analysis.alzheimers.attention_baseline \
-        --output_path ./attention_outputs/attention_baseline_SEATTLE_cell_type.pkl \
-        --dataset_name SEATTLE --task cell_type \
+        --output_path $DIR/attention_baseline.pkl \
+        --dataset_name SEATTLE --task cell_type --healthy_only \
         --transformer_checkpoint /path/to/checkpoint.pt
+
+Writes the full results to --output_path, plus `<stem>_ranks.csv` (cell_type, gene,
+median_rank) next to it, which create_combined_gt_viz.py reads as the attention baseline.
 """
 import argparse
+import csv
 import gc
 import pickle
 from pathlib import Path
@@ -320,6 +324,16 @@ def main():
         for i, gene in enumerate(global_ranking):
             f.write(f"{i + 1},{gene['gene_id']},{gene['gene_name']},{gene['mean_importance']:.8f},"
                     f"{gene['std_importance']:.8f},{gene['max_importance']:.8f},{gene['count']}\n")
+
+    # Long-format table (one row per cell type x gene) read by create_combined_gt_viz.py.
+    # gene_name is the Ensembl ID from the token dictionary, matching the CASCADE rankings.
+    ranks_path = output_path.with_name(f"{output_path.stem}_ranks.csv")
+    with open(ranks_path, 'w', newline='') as f:
+        writer = csv.writer(f)
+        writer.writerow(["cell_type", "gene", "median_rank", "n_rows"])
+        for cell_type, ranking in per_cell_type_rankings.items():
+            for i, gene in enumerate(ranking):
+                writer.writerow([cell_type, gene['gene_name'], i + 1, gene['count']])
 
     print(f"\nDone. Cell types: {len(per_cell_type_rankings)}, genes ranked: {len(global_ranking)}")
     print(f"Results saved to: {output_path}\nPer-cell-type CSVs in: {csv_dir}/")

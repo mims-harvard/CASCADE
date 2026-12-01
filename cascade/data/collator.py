@@ -1,7 +1,7 @@
 """
 Assembles the context-aware token sequence for each cell: <UP> token, the
 up-regulated gene ranking, <DOWN> token, the down-regulated gene ranking, then
-padding (Methods 9.4).
+padding (Methods).
 """
 import pickle
 from typing import List, Mapping, Optional

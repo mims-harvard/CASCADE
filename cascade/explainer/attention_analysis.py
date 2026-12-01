@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Attention-based cell explainer (Methods 9.9, first half): extracts per-layer
+Attention-based cell explainer (Methods): extracts per-layer
 attention weights from a trained PatientAggregator donor-level model (the [PAT]
 token attending to each of a donor's cells) and saves them alongside donor-level
 predictions and metadata for downstream per-cell importance scoring

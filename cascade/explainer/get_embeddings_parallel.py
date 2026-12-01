@@ -5,7 +5,7 @@ to bound memory usage on large datasets (e.g. HLCA, SEATTLE).
 
 Extracts against checkpoints trained with context_specific_projections=True and
 always keeps the shared-encoder cell_emb, never the projected context embeddings
-(Methods 9.7): the model returns (xcs, cell_emb) when return_overall_embeddings=True,
+(Methods): the model returns (xcs, cell_emb) when return_overall_embeddings=True,
 and only cell_emb is saved.
 
 Usage (see scripts/get_emb_parallel.sh for the SLURM multi-node launcher):
@@ -95,7 +95,7 @@ def process_chunk_and_save(loader, model, device, token_dictionary, output_path,
         src_key_padding_mask_eval = input_gene_ids_eval.eq(token_dictionary[cfg.PAD_TOKEN])
 
         # With context_specific_projections=True, forward() returns (xcs, cell_emb) when
-        # return_overall_embeddings=True. We only keep cell_emb (Methods 9.7).
+        # return_overall_embeddings=True. We only keep cell_emb (Methods).
         _, emb = model(
             data=batch_data_eval, src=input_gene_ids_eval, src_key_padding_mask=src_key_padding_mask_eval,
             CCE=True, temperature=cfg.TEMPERATURE, device=device, CLASS=False, nclass=cfg.NCLASS,

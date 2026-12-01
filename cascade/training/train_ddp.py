@@ -33,8 +33,8 @@ from cascade.training import trainer
 
 # Root directories for tokenized datasets and checkpoints. Override via
 # environment variables to run outside the original HPC cluster layout.
-CASCADE_DATA_ROOT = Path(os.environ.get("CASCADE_DATA_ROOT", "/n/holylfs06/LABS/mzitnik_lab/Lab/vgiunchiglia/DATASET"))
-CASCADE_CKPT_ROOT = Path(os.environ.get("CASCADE_CKPT_ROOT", "/n/netscratch/mzitnik_lab/Lab/oqueen/CASCADE-checkpoints"))
+CASCADE_DATA_ROOT = Path(os.environ.get("CASCADE_DATA_ROOT", "/path/to/DATASET"))
+CASCADE_CKPT_ROOT = Path(os.environ.get("CASCADE_CKPT_ROOT", "/path/to/CASCADE-checkpoints"))
 
 
 def init_distributed():
@@ -68,7 +68,7 @@ def filter_raw_data_by_cre(raw_data_dict):
     Filter raw_data_dict to keep only rows where Cre is "bigger than 0".
     Cre values can be None or strings (e.g. numeric strings like "0.5", "1").
     Used for the M2 mouse-thyroid dataset, where Cre-transcript detection
-    marks cells with active DN-THR/WT-THR expression (Methods 9.1).
+    marks cells with active DN-THR/WT-THR expression (Methods).
 
     Modifies raw_data_dict in place by subsetting all array-like values.
     """

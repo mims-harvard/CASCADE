@@ -1,6 +1,6 @@
 """
 Shared helpers for donor-level, cell-type attention analyses of the
-Huntington's disease CASCADE-Explainer outputs (Figure 5c-g).
+Huntington's disease CASCADE-Explainer outputs (Fig. 5c-g).
 
 Expects donor-level attention-weight caches (.npz) with keys:
 attention_weights (n_layers, n_donors, n_query, n_cells), patient_y (donor

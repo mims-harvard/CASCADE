@@ -6,7 +6,7 @@ from datasets import Dataset, Sequence, Value, concatenate_datasets
 from tqdm import tqdm
 
 # Covariate columns that get inconsistently inferred as int/float vs. string across
-# per-context tokenization shards (Methods 9.4); always cast to string so shards can
+# per-context tokenization shards (Methods); always cast to string so shards can
 # be concatenated. Harmless no-op for datasets/shards that don't have these columns.
 _COVARIATE_COLUMNS_TO_STRING = ["Cre", "THR_expr", "THR", "batch", "treatment"]
 

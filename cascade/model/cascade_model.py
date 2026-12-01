@@ -2,7 +2,7 @@
 CASCADE model: context-aware transformer encoder, context-specific projection
 heads, and the context-specific contrastive pre-training objective.
 
-Corresponds to Methods 9.5-9.7 and 9.10 of the CASCADE paper (cell
+Corresponds to Methods of the CASCADE paper (cell
 representation, context-specific representation learning, context-specific
 contrastive learning).
 """
@@ -37,7 +37,7 @@ def list_positive_labels(seq):
 
 
 def contrastive_labels(data: Dict[str, torch.Tensor], context):
-    """Pairwise positive-pair indicator matrix for `context` (Methods 9.10, a^(k)_ij)."""
+    """Pairwise positive-pair indicator matrix for `context` (Methods, a^(k)_ij)."""
     positive_dictionary = list_positive_labels(data[context])
 
     positive_indeces = []
@@ -73,7 +73,7 @@ def labels_batch(data):
 
 
 def context_cce(data, xcs, target_pos, target_neg, cell1, target, device, context_specific_projections=False):
-    """Balanced binary cross-entropy contrastive loss per context (Methods 9.10, L^(k)_i)."""
+    """Balanced binary cross-entropy contrastive loss per context (Methods, L^(k)_i)."""
     context_index = list_positive_labels(data["context"])
     losses_ctx = {}
 
@@ -346,7 +346,7 @@ def prepare_dataloader(
 
 
 class GeneEncoder(nn.Module):
-    """Shared learnable token embedding + LayerNorm (Methods 9.5, W_emb)."""
+    """Shared learnable token embedding + LayerNorm (Methods, W_emb)."""
 
     def __init__(self, num_embeddings: int, embedding_dim: int, padding_idx: Optional[int] = None):
         super().__init__()
@@ -359,7 +359,7 @@ class GeneEncoder(nn.Module):
 
 
 class PositionalEncoder(nn.Module):
-    """Fixed sinusoidal positional encoding (Methods 9.5)."""
+    """Fixed sinusoidal positional encoding (Methods)."""
 
     def __init__(self, d_model, max_seq_len=8000):
         super().__init__()
@@ -398,7 +398,7 @@ class BinaryClassificationDecoder(nn.Module):
 
 
 class MLP(nn.Module):
-    """Context-specific projection head f_theta_k (Methods 9.7)."""
+    """Context-specific projection head f_theta_k (Methods)."""
 
     def __init__(self, input_size, hidden_size, output_size, num_layers):
         super().__init__()
@@ -418,7 +418,7 @@ class TransformerGenerator(nn.Module):
     """
     CASCADE encoder: shared transformer over context-aware gene token sequences,
     context-specific projection heads, and the context-specific contrastive
-    pre-training loss with optional Sinkhorn domain adaptation (Methods 9.5-9.7, 9.10).
+    pre-training loss with optional Sinkhorn domain adaptation (Methods).
     """
 
     def __init__(

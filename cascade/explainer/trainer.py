@@ -1,6 +1,6 @@
 """
 Trainer for donor-level PatientAggregator-based classification/regression
-(Methods 9.8, 9.11): early stopping on held-out donors, then comprehensive metrics.
+(Methods): early stopping on held-out donors, then comprehensive metrics.
 """
 from dataclasses import dataclass
 from typing import Optional

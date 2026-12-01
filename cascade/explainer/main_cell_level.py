@@ -4,7 +4,7 @@ Cell-Level Classification Script
 
 Trains (or evaluates, with --eval-only) cell-level MLP probes that map cell
 embeddings directly to classification/regression targets, without donor-level
-aggregation (Methods 9.11).
+aggregation (Methods).
 
 Usage:
     # Standard mode (extract embeddings from model):
@@ -41,7 +41,7 @@ from cascade.explainer.embeddings import EmbeddingDataLoader
 from cascade.explainer.save_trained_models import create_model_registry, save_trained_model
 from cascade.explainer.utils import filter_data_by_context, prepare_task_data, print_task_info
 
-# M2 mouse-thyroid Cre-transcript filtering (Methods 9.1): only cells with a detected
+# M2 mouse-thyroid Cre-transcript filtering (Methods): only cells with a detected
 # Cre transcript are considered to have active DN-THR/WT-THR receptor expression.
 EXCLUDE_NON_NEURONS = True
 
@@ -281,7 +281,7 @@ def analyze_context_combination(cell_data, context_combo, dataset_name, data_loa
 
 def _m2_task_filter(task, cell_data, embeddings):
     """
-    M2 (mouse thyroid, Methods 9.1) task-specific cell filtering:
+    M2 (mouse thyroid, Methods) task-specific cell filtering:
       - treatment: keep (Cre is None) OR (Cre == 0 AND THR == 1); no THR filter when Cre is None.
       - THR: keep treatment==1, then restrict to Cre>0 and (by default) neuronal cell types.
     """

@@ -2,7 +2,7 @@
 Shared CLI parser, checkpointing helpers, and the train()/test() epoch loops
 used by cascade/training/train_ddp.py. Implements the context-specific
 contrastive pre-training objective and optional classification fine-tuning
-(Methods 9.10-9.11).
+(Methods).
 """
 import argparse
 import copy

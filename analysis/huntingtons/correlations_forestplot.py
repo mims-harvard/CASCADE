@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Forest plot of donor-specific cell-type importance vs. clinical variables
-(Figure 5d): Spearman r with 95% bootstrap CI, two panels (Benign / Pathogenic
+(Fig. 5d): Spearman r with 95% bootstrap CI, two panels (Benign / Pathogenic
 CAG), clinical variables as colours, cell types on the y-axis.
 
 Usage:
@@ -37,7 +37,10 @@ TAG_LABELS = {'CAG_1': 'Benign CAG', 'CAG_2': 'Pathogenic CAG'}
 
 def bootstrap_ci(x, y, rng, n_boot=N_BOOT, ci=95):
     n = len(x)
-    boot = [spearmanr(x[rng.integers(0, n, n)], y[rng.integers(0, n, n)])[0] for _ in range(n_boot)]
+    boot = []
+    for _ in range(n_boot):
+        idx = rng.integers(0, n, n)  # resample donors, keeping (x, y) pairs together
+        boot.append(spearmanr(x[idx], y[idx])[0])
     boot = np.array(boot)
     return np.percentile(boot, (100 - ci) / 2), np.percentile(boot, 100 - (100 - ci) / 2)
 

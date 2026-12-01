@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Builds the two pickle files `cascade.data.tokenizer.TranscriptomeTokenizer` needs
-(Methods 9.4) and then runs tokenisation for one context:
+(Methods) and then runs tokenisation for one context:
 
 - `tokenizer_dictionary_{dataset}.pkl`: special tokens (<pad>, <ctx>, <cls>, <ref>,
   <up>, <down> - fixed at IDs 0-5, matching the defaults in
@@ -28,7 +28,7 @@ from cascade.data.tokenizer import TranscriptomeTokenizer
 SPECIAL_TOKENS = ["<pad>", "<ctx>", "<cls>", "<ref>", "<up>", "<down>"]
 
 # Per-dataset obs columns preserved as custom attributes in the tokenized dataset,
-# beyond the common context columns (Methods 9.3 clinical metadata columns, one list
+# beyond the common context columns (clinical metadata columns, one list
 # per dataset actually used in the paper).
 DATASET_METADATA_COLUMNS = {
     'AUTISM': [
@@ -123,7 +123,7 @@ def main():
     parser.add_argument("--dataset-name", required=True, choices=sorted(DATASET_METADATA_COLUMNS))
     parser.add_argument("--context", required=True, choices=["ALL", "DISEASE", "TISSUE", "CELLS"])
     parser.add_argument("--clinical-dir", type=Path, required=True,
-                         help="Directory with the clinical_metadata_*.py output and median_genes_*.pkl files")
+                         help="Directory with the donor metadata and the median_genes_*.pkl files from context_median_reference.py")
     parser.add_argument("--data-dir", type=Path, required=True, help="Directory of per-chunk .h5ad files to tokenize")
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--output-prefix", required=True)

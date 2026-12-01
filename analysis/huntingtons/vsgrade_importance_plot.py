@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Aggregated cell-type attention importance across VS-grade stages (Figure 5c):
+Aggregated cell-type attention importance across VS-grade stages (Fig. 5c):
 dot-plot of per-cell-type importance (colour = rank-normalized importance,
 ring = peak HD grade) from Healthy/Control through VS grades 0-4.
 

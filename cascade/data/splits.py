@@ -1,6 +1,6 @@
 """
-Fixed donor-level train/test splits for each benchmarking dataset (Methods 9.11,
-Supplementary Note 11), used to prevent donor-level leakage between training and
+Fixed donor-level train/test splits for each benchmarking dataset (Methods,
+), used to prevent donor-level leakage between training and
 evaluation and to keep splits identical across CASCADE and baseline models.
 """
 
@@ -42,7 +42,7 @@ HLCA = {
                      465, 467, 469, 470, 474, 478, 479, 480, 483],
 }
 
-# Second mouse-thyroid experiment: T3 +/- DN-THR/WT-THR receptor constructs (Methods 9.1)
+# Second mouse-thyroid experiment: T3 +/- DN-THR/WT-THR receptor constructs (Methods)
 M2 = {
     'train_donors': [1, 2, 3, 4, 5, 8, 9, 10, 12, 15, 16, 17],
     'test_donors': [0, 6, 7, 11, 13, 14],
@@ -75,7 +75,7 @@ LUCA = {
                      278, 289, 292, 295, 297, 298, 312, 315, 316, 317],
 }
 
-# Huntington's disease donors (Methods 9.1)
+# Huntington's disease donors (Methods)
 HH = {
     'train_donors': [1.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 10.0, 12.0, 13.0, 16.0, 19.0, 21.0, 22.0, 26.0, 27.0,
                       28.0, 29.0, 30.0, 32.0, 34.0, 39.0, 41.0, 42.0, 43.0, 44.0, 45.0, 46.0, 47.0, 48.0, 50.0,

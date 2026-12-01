@@ -2,11 +2,11 @@
 """
 Donor-Level Disease Prediction Analysis - Main Script
 
-Orchestrates donor-level prediction (Methods 9.8, 9.11) using PatientAggregator-
+Orchestrates donor-level prediction (Methods) using PatientAggregator-
 based attention models on frozen CASCADE embeddings.
 
 Supports AUTISM, HH (Huntington's), and SEATTLE (Alzheimer's neuropathology
-staging - ADNC/Braak/CERAD/Thal/LATE-NC/Lewy body/cognitive status, Methods 9.1).
+staging - ADNC/Braak/CERAD/Thal/LATE-NC/Lewy body/cognitive status, Methods).
 SEATTLE is loaded from pre-extracted chunked embeddings (see
 get_embeddings_parallel.py) rather than run through the transformer directly,
 since it is too large to fit comfortably in memory as a single collator.
@@ -40,7 +40,7 @@ from cascade.explainer.utils import (
     filter_data_by_context, prepare_task_data, print_donor_info, print_task_info,
 )
 
-# Seattle (AD/neuropathology) donor-level tasks (Methods 9.1, 9.11)
+# Seattle (AD/neuropathology) donor-level tasks (Methods)
 SEATTLE_DONOR_LEVEL_TASKS = [
     "ADNC", "Braak stage", "CERAD score", "Thal phase", "LATE-NC stage",
     "Lewy body disease pathology", "Cognitive status",

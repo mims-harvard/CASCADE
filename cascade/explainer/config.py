@@ -1,6 +1,6 @@
 """
 Configuration for donor-level and cell-level downstream prediction analysis
-(Methods 9.8, 9.11) built on top of frozen CASCADE embeddings.
+(Methods) built on top of frozen CASCADE embeddings.
 
 Paths are resolved relative to CASCADE_DATA_ROOT (see cascade/training/train_ddp.py)
 unless overridden by CLI arguments.
@@ -33,7 +33,7 @@ BATCH = 1024
 # (no projector unpacking needed). The parallel extraction path in
 # get_embeddings_parallel.py trains/extracts against context_specific_projections=True
 # checkpoints and unpacks (xcs, cell_emb) explicitly instead of using this default -
-# embedding extraction always pulls the shared-encoder cell_emb (Methods 9.7), never
+# embedding extraction always pulls the shared-encoder cell_emb (Methods), never
 # the projected xcs.
 CONTEXT_SPECIFIC_PROJECTIONS = False
 DA = True
@@ -45,7 +45,7 @@ DA = True
 DONOR_LEVEL_TASKS = ['disease']
 CELL_LEVEL_TASKS = ['cell_type', 'S.Score', 'G2M.Score', 'Phase', 'state', 'lineage', 'pseudotime', 'pseudotime_ranks']
 
-# Huntington's disease donor-level tasks (Methods 9.1: Vonsattel grade, CAG repeat length)
+# Huntington's disease donor-level tasks (Methods: Vonsattel grade, CAG repeat length)
 HH_DONOR_LEVEL_TASKS = ['VS_Grade', 'CAG_1', 'CAG_2', 'CAG_max', 'CAG_min', 'CAG_diff']
 
 CLASSIFICATION_TASKS = ['disease', 'cell_type', 'Phase', 'state', 'lineage']

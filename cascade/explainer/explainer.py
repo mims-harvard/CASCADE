@@ -1,5 +1,5 @@
 """
-Perturbation-based gene explainer (Methods 9.9). Quantifies gene importance by
+Perturbation-based gene explainer (Methods). Quantifies gene importance by
 reordering a gene's position within its up-/down-regulated block (moving it to
 the low-rank end of that block) and measuring the resulting change in the
 downstream model prediction, by default via KL divergence.
@@ -296,7 +296,7 @@ class Explainer(torch.nn.Module):
         global_number_to_perturb=None,
     ):
         """
-        Perturbation-based gene explainer (Methods 9.9). Perturbs the top N/2 positions
+        Perturbation-based gene explainer (Methods). Perturbs the top N/2 positions
         of the up-regulated block and the top N/2 positions of the down-regulated block
         separately, and scores each by the divergence it induces in the model's prediction.
 

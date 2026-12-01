@@ -3,7 +3,7 @@
 Raw-expression linear-regression baseline for Huntington's disease donor-level
 features (VS_Grade, CAG_1, CAG_2), predicting from donor-aggregated (or cell-level)
 pseudobulk gene expression rather than CASCADE embeddings - a classical-ML baseline
-for comparison against the CASCADE-embedding-based predictions (Methods 9.11).
+for comparison against the CASCADE-embedding-based predictions (Methods).
 """
 import argparse
 import json

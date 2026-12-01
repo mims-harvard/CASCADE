@@ -1,7 +1,7 @@
 """
 Cell-level MLP probe: maps a single cell's embedding directly to a
 classification or regression target, without donor-level aggregation
-(Methods 9.11).
+(Methods).
 """
 import copy
 from pathlib import Path
